@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>$name | $title</title>
+<meta name="description" content="$intro $focus">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" type="application/json" href="resume.json">
+<script type="application/ld+json">$person</script>
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="#top">MQ<span>.</span></a>
+<a href="#projects">Work</a><a href="#experience">Experience</a><a href="$github">GitHub</a>
+<button type="button" aria-label="Switch to dark mode">Dark</button></nav></header>
+<main id="top">
+<div class="hero">
+<div>
+<div class="tag screen">$city &nbsp; / &nbsp; Go + Rust</div>
+<h1>$name</h1>
+<div class="role">$title at $company</div>
+<div class="print">$city · $print_links</div>
+<p class="screen">$intro</p>
+<p class="focus">$focus</p>
+<div class="links screen"><a class="primary" href="$contact">Contact on LinkedIn ↗</a><a href="resume.pdf" download>Download PDF ↓</a></div>
+</div>
+<a class="panel screen" href="#inferwhy">
+<div class="tag">inferwhy &nbsp; / &nbsp; Local capacity test</div>
+<svg viewBox="0 0 315 182" aria-hidden="true">$dots</svg>
+<div><b>$done of $total</b> completed</div>
+<p>First-output p95 was $latency, yet the client skipped a request. Raising the concurrency limit from two to four brought completions to $completed.</p>
+<span>Read the study →</span>
+</a>
+</div>
+<section id="projects" class="screen"><h2>Selected work</h2>$studies</section>
+<section id="writing" class="screen"><h2>Technical writing</h2>
+<div>$articles<div class="links"><a href="$dev">More articles on DEV ↗</a></div></div></section>
+<section id="experience"><h2>Experience</h2><div>$recent</div></section>
+<section class="print"><h2>Selected open source</h2>$print_projects</section>
+<section class="print"><h2>Technical skills</h2><div class="skills">$skills</div></section>
+<section class="earlier"><h2>Earlier experience</h2><div>$previous</div></section>
+<section class="screen"><h2>Technical skills</h2><div class="skills">$skills</div></section>
+<section class="print"><h2>Technical writing on DEV</h2><p>$print_articles</p></section>
+<section class="certs"><h2>Certifications</h2><div><small>Year earned</small><ul>$certificates</ul></div></section>
+</main>
+<footer><div class="links"><a href="$contact">LinkedIn ↗</a><a href="resume.json">Résumé JSON</a><a href="llms.txt">Agent index</a><a href="#top">Back to top ↑</a></div></footer>
+<script>
+const button = document.querySelector('button');
+function theme(dark) {
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  button.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+  button.textContent = dark ? 'Light' : 'Dark';
+}
+theme(matchMedia('(prefers-color-scheme: dark)').matches);
+button.onclick = () => theme(document.documentElement.dataset.theme !== 'dark');
+function reveal() {
+  const item = document.getElementById(location.hash.slice(1));
+  if (item instanceof HTMLDetailsElement) item.open = true;
+}
+document.querySelector('.panel').onclick = () => document.querySelector('#inferwhy').open = true;
+addEventListener('hashchange', reveal);
+reveal();
+</script>
+</body>
+</html>

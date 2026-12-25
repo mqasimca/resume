@@ -1,0 +1,164 @@
+{
+  "basics": {
+    "name": "Muhammad Qasim",
+    "label": "Senior Staff Site Reliability Engineer",
+    "location": {"city": "Toronto", "region": "Ontario", "countryCode": "CA"},
+    "profiles": [
+      {"network": "LinkedIn", "username": "mqasimca", "url": "https://www.linkedin.com/in/mqasimca"},
+      {"network": "GitHub", "username": "mqasimca", "url": "https://github.com/mqasimca"}
+    ],
+    "summary": "I build tools that help developers integrate APIs and diagnose production problems. I created the original Nylas CLI in Go and traced memory growth in production services to metrics instrumentation and an OpenTelemetry SDK issue. I also build Rust tools for testing LLM inference and checking AI agents’ code citations."
+  },
+  "preferences": {
+    "locations": ["Toronto", "Remote within Canada"],
+    "roles": ["Forward Deployed Engineer", "Applied AI Engineer", "AI Infrastructure Engineer", "Staff Site Reliability Engineer"],
+    "contact": "LinkedIn"
+  },
+  "writingUrl": "https://dev.to/mqasimca",
+  "publications": [
+    {
+      "name": "Shadow-test a new AI email agent on live threads with Nylas",
+      "publisher": "DEV Community",
+      "releaseDate": "2026-08-29",
+      "url": "https://dev.to/mqasimca/shadow-test-a-new-ai-email-agent-on-live-threads-with-nylas-2mjd",
+      "summary": "Compare a candidate agent’s decisions with the live workflow while keeping it from sending email.",
+      "label": "Shadow testing"
+    },
+    {
+      "name": "Build a support triage agent that owns its own inbox",
+      "publisher": "DEV Community",
+      "releaseDate": "2026-07-19",
+      "url": "https://dev.to/mqasimca/build-a-support-triage-agent-that-owns-its-own-inbox-2aml",
+      "summary": "Classify incoming support requests, route them by policy and keep replies in the original thread.",
+      "label": "Support triage"
+    },
+    {
+      "name": "Make your email agent idempotent against duplicate webhooks",
+      "publisher": "DEV Community",
+      "releaseDate": "2026-07-17",
+      "url": "https://dev.to/mqasimca/make-your-email-agent-idempotent-against-duplicate-webhooks-521f",
+      "summary": "Choose a deduplication key and record it atomically so a retried webhook doesn’t trigger a second reply.",
+      "label": "Webhook retries"
+    },
+    {
+      "name": "Sync a mailbox into your own database with Nylas",
+      "publisher": "DEV Community",
+      "releaseDate": "2026-06-24",
+      "url": "https://dev.to/mqasimca/sync-a-mailbox-into-your-own-database-with-nylas-1mhe",
+      "summary": "Backfill a mailbox with cursor pagination, then use webhooks to keep a local database current.",
+      "label": "Mailbox sync"
+    }
+  ],
+  "work": [
+    {
+      "name": "Nylas", "position": "Senior Staff Site Reliability Engineer", "startDate": "2023",
+      "highlights": [
+        "Created and maintained the original Nylas CLI in Go. Developers could authenticate, manage email and calendars, query contacts and configure webhooks from the terminal.",
+        "Built backend features for Nylas Agent Account, integrating SMTP and calendar services into the new product.",
+        "Developed AI-assisted QA workflows that helped engineers find and resolve product bugs before customers reported them.",
+        "Led an investigation into memory growth across production Go services. Traced it to metrics instrumentation and an OpenTelemetry SDK issue, helping reduce the number of Kubernetes pods needed.",
+        "Built and managed Argo CD for Kubernetes deployments on AWS and Google Cloud. Troubleshot production deployments and led work to improve platform reliability.",
+        "Moved metrics from New Relic to Grafana and self-hosted ClickHouse, lowering costs while keeping production monitoring and alerts running."
+      ]
+    },
+    {
+      "name": "Nylas", "position": "Staff Site Reliability Engineer", "startDate": "2021-03", "endDate": "2023-06",
+      "highlights": [
+        "Built and managed Nylas’s Google Cloud infrastructure with Terraform and supported Kubernetes deployments on GKE and EKS.",
+        "Reduced cloud costs by moving workloads that could tolerate interruptions to preemptible Google Cloud VMs.",
+        "Wrote Go services and operational automation. Used application and operating system telemetry to investigate performance problems and tune services.",
+        "Implemented HashiCorp Vault for secrets management and deployed highly available Prometheus monitoring with Thanos to deduplicate metrics across replicas."
+      ]
+    },
+    {
+      "name": "Air-Tek", "position": "Senior Cloud Infrastructure Engineer (Team Lead)", "startDate": "2018-11", "endDate": "2021-05",
+      "highlights": [
+        "Led infrastructure delivery across AWS accounts using Terraform. Worked with stakeholders on cloud strategy, engineering procedures and team training.",
+        "Wrote Go functions on AWS Lambda to automate operations across accounts in AWS Organizations.",
+        "Built versioned machine images with Packer and used Jenkins and Terraform to promote tested images across environments.",
+        "Managed EKS clusters, EC2 workloads and networking with Transit Gateway. Implemented access controls with IAM, threat detection with GuardDuty and auditing with CloudTrail."
+      ]
+    },
+    {
+      "name": "ADESA", "position": "DevOps", "startDate": "2017-10", "endDate": "2018-11",
+      "highlights": [
+        "Operated serverless applications across AWS accounts, managing Lambda, API Gateway, networking, databases and IAM permissions.",
+        "Built Jenkins pipelines in Groovy for Docker deployments. Created machine images with Packer and Ansible and managed Datadog monitoring as code."
+      ]
+    },
+    {
+      "name": "Allied Technical Services", "position": "DevOps", "startDate": "2016-11", "endDate": "2017-09",
+      "highlights": [
+        "Designed multi-region AWS infrastructure for a SaaS platform with Terraform, including autoscaling, load balancing, databases and network controls.",
+        "Operated Docker clusters with Nomad and Consul. Set up Vault for secrets and centralized application logs in Elasticsearch.",
+        "Automated Docker builds, registry management and releases with GitLab CI and built machine image pipelines with Packer and Ansible."
+      ]
+    },
+    {
+      "name": "WebCanada", "position": "System Administrator", "startDate": "2015-06", "endDate": "2016-09",
+      "highlights": [
+        "Supported Red Hat, CentOS and Ubuntu servers, VMware and network storage. Diagnosed DNS, VPN, NFS and Apache issues on call.",
+        "Automated backups, recovery and DNS migrations with Bash and supported MySQL and Elasticsearch."
+      ]
+    },
+    {
+      "name": "WebSouls", "position": "System Administrator", "startDate": "2011-06", "endDate": "2015-05",
+      "highlights": [
+        "Administered Linux, FreeBSD and Solaris hosting environments, including DNS, email, web servers, storage and networking.",
+        "Investigated incidents across data centers, automated maintenance and backups, and maintained network and application security tools."
+      ]
+    }
+  ],
+  "skills": [
+    {"name": "Software", "keywords": ["Go", "Rust", "Bash", "REST APIs", "CLI development", "performance profiling"]},
+    {"name": "Infrastructure", "keywords": ["Kubernetes", "AWS", "GCP", "Terraform", "Argo CD", "Docker", "Linux", "Vault"]},
+    {"name": "Observability", "keywords": ["OpenTelemetry", "Grafana", "ClickHouse", "Prometheus", "Thanos"]},
+    {"name": "AI tooling", "keywords": ["LLM inference benchmarking", "llama.cpp", "vLLM", "Model Context Protocol (MCP)"]}
+  ],
+  "certificates": [
+    {"issuer": "HashiCorp", "name": "Vault Associate", "date": "2021"},
+    {"issuer": "AWS", "name": "Security – Specialty", "date": "2019"},
+    {"issuer": "AWS", "name": "DevOps Engineer – Professional", "date": "2019"},
+    {"issuer": "AWS", "name": "Solutions Architect – Professional", "date": "2018"},
+    {"issuer": "AWS", "name": "SysOps Administrator – Associate", "date": "2018"},
+    {"issuer": "AWS", "name": "Developer – Associate", "date": "2018"},
+    {"issuer": "AWS", "name": "Solutions Architect – Associate", "date": "2018"}
+  ],
+  "projects": [
+    {
+      "id": "inferwhy", "name": "inferwhy", "language": "Rust", "url": "https://github.com/mqasimca/inferwhy",
+      "title": "How latency metrics hid a missed request",
+      "description": "I built a Rust CLI to test streaming LLM APIs. On a local two-slot llama.cpp server at five requests per second, the client completed 149 of 150 requests at a concurrency limit of two. At four, it completed 300 of 300 across two 30-second trials.",
+      "problem": "A team choosing a concurrency limit needs to know whether users get a response at the offered rate. A client that skips a request when busy can make latency look better.",
+      "design": "I scheduled arrivals independently of completions and counted every scheduled request. I required two complete rounds with 100% success, first-output p95 at most 150 ms and end-to-end p95 at most 500 ms.",
+      "flow": ["Fixed schedule", "Client cap", "llama.cpp", "Compare with schedule"],
+      "result": "With a limit of two, the client skipped one request. That request never entered the latency sample, so both latency targets passed. With a limit of four, all 300 requests completed and the worst first-output p95 was 103.75 ms. For this workload, I’d start at four and monitor missed arrivals alongside latency.",
+      "limit": "I used a repeated counting prompt and a 16-token output limit. Five requests per second was the highest rate in the longer trial. To set a production limit, repeat the test with representative prompts, output lengths and arrival rates.",
+      "columns": ["Client cap", "Duration", "Completed", "First output p95", "End-to-end p95"],
+      "rows": [["2", "30 s", "149/150", "103.57 ms", "364.17 ms"], ["4", "2 × 30 s", "300/300", "103.75 ms", "364.58 ms"]],
+      "evidence": {"Capacity study and reproduction steps": "https://github.com/mqasimca/inferwhy/blob/v1.0.0/docs/study.md", "Version 1.0.0 release": "https://github.com/mqasimca/inferwhy/releases/tag/v1.0.0"}
+    },
+    {
+      "id": "nylas", "name": "Nylas CLI", "language": "Go", "url": "https://github.com/nylas/cli",
+      "title": "When the keyring is unavailable",
+      "description": "I created the original Nylas CLI in Go for email, calendars, contacts and webhooks. I separated credential storage from command logic so developers could test how commands handle missing credentials without a live account.",
+      "problem": "On a headless machine, a command can fail because the OS keyring is unavailable. Signing in again won’t fix an unavailable keyring.",
+      "design": "I separated credential storage from Go command logic with a SecretStore interface. Commands can distinguish an unavailable keyring from a missing token. A mock lets developers test both cases locally.",
+      "flow": ["CLI command", "SecretStore", "OS keyring or test mock"],
+      "result": "The interface gives command authors a way to distinguish unavailable storage from missing credentials. The original release workflow ran Go tests before packaging with GoReleaser.",
+      "limit": "Mocks exercise command behavior. Desktop keyring compatibility still needs integration tests. The original repository is archived and development moved to the Nylas organization.",
+      "evidence": {"Original repository": "https://github.com/mqasimca/nylas", "SecretStore interface": "https://github.com/mqasimca/nylas/blob/19be9a16742ceb1ff60387ff531901aaf8954566/internal/ports/secrets.go", "Release workflow": "https://github.com/mqasimca/nylas/blob/19be9a16742ceb1ff60387ff531901aaf8954566/.github/workflows/release.yml"}
+    },
+    {
+      "id": "repowitness", "name": "RepoWitness", "language": "Rust", "url": "https://github.com/mqasimca/repowitness",
+      "title": "Can an agent trust an old citation?",
+      "description": "I built a local CLI and Model Context Protocol (MCP) server that let coding agents check a claim against source code and inspect the revision behind the answer.",
+      "problem": "A refactor removes a function that an agent remembers. Two new functions look plausible. Picking one automatically risks sending the next edit to the wrong place.",
+      "design": "I validate claims against source before activating a new index. Each request reads a single immutable version, even if a rebuild finishes during the query.",
+      "flow": ["Source and Git history", "Validate candidate index", "Activate snapshot", "CLI or MCP"],
+      "result": "When reviewers approve competing targets, the conflict stays unresolved. The caller can inspect the alternatives and ask for review. Tests cover repeated approvals and competing targets.",
+      "limit": "A cancelled rebuild can leave an older snapshot active. Check revision and coverage before editing. The tests cover conflict handling. Agent task completion remains unmeasured.",
+      "evidence": {"Index architecture": "https://github.com/mqasimca/repowitness/blob/fb3e89c3fab31e850fce28953e67f3ef5aaded46/docs/architecture.md", "Review tests": "https://github.com/mqasimca/repowitness/blob/fb3e89c3fab31e850fce28953e67f3ef5aaded46/crates/repowitness-local/src/memory_revalidation/tests/reviews.rs"}
+    }
+  ]
+}

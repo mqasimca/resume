@@ -1,0 +1,26 @@
+# Muhammad Qasim
+
+> Senior Staff Site Reliability Engineer at Nylas. Toronto, Canada. Seeking Forward Deployed Engineer or AI Infrastructure Engineer roles in Toronto or remote within Canada.
+
+I build tools that help developers integrate APIs and diagnose production problems. I created the original Nylas CLI in Go and traced memory growth in production services to metrics instrumentation and an OpenTelemetry SDK issue. I also build Rust tools for testing LLM inference and checking AI agents’ code citations.
+
+Employment history is self-reported. Project evidence is linked below. Benchmark results describe local experiments.
+
+## Résumé
+- [Employment, skills, preferences and evidence](resume.json)
+- [PDF résumé](resume.pdf)
+- [LinkedIn](https://www.linkedin.com/in/mqasimca) · [GitHub](https://github.com/mqasimca)
+
+## Case studies
+- [inferwhy](case-studies/inferwhy.md) — I built a Rust CLI to test streaming LLM APIs. On a local two-slot llama.cpp server at five requests per second, the client completed 149 of 150 requests at a concurrency limit of two. At four, it completed 300 of 300 across two 30-second trials. [Source code](https://github.com/mqasimca/inferwhy) · [Capacity study and reproduction steps](https://github.com/mqasimca/inferwhy/blob/v1.0.0/docs/study.md) · [Version 1.0.0 release](https://github.com/mqasimca/inferwhy/releases/tag/v1.0.0)
+- [Nylas CLI](case-studies/nylas.md) — I created the original Nylas CLI in Go for email, calendars, contacts and webhooks. I separated credential storage from command logic so developers could test how commands handle missing credentials without a live account. [Source code](https://github.com/nylas/cli) · [Original repository](https://github.com/mqasimca/nylas) · [SecretStore interface](https://github.com/mqasimca/nylas/blob/19be9a16742ceb1ff60387ff531901aaf8954566/internal/ports/secrets.go) · [Release workflow](https://github.com/mqasimca/nylas/blob/19be9a16742ceb1ff60387ff531901aaf8954566/.github/workflows/release.yml)
+- [RepoWitness](case-studies/repowitness.md) — I built a local CLI and Model Context Protocol (MCP) server that let coding agents check a claim against source code and inspect the revision behind the answer. [Source code](https://github.com/mqasimca/repowitness) · [Index architecture](https://github.com/mqasimca/repowitness/blob/fb3e89c3fab31e850fce28953e67f3ef5aaded46/docs/architecture.md) · [Review tests](https://github.com/mqasimca/repowitness/blob/fb3e89c3fab31e850fce28953e67f3ef5aaded46/crates/repowitness-local/src/memory_revalidation/tests/reviews.rs)
+
+## Technical writing
+
+- [Shadow-test a new AI email agent on live threads with Nylas](https://dev.to/mqasimca/shadow-test-a-new-ai-email-agent-on-live-threads-with-nylas-2mjd) — Compare a candidate agent’s decisions with the live workflow while keeping it from sending email.
+- [Build a support triage agent that owns its own inbox](https://dev.to/mqasimca/build-a-support-triage-agent-that-owns-its-own-inbox-2aml) — Classify incoming support requests, route them by policy and keep replies in the original thread.
+- [Make your email agent idempotent against duplicate webhooks](https://dev.to/mqasimca/make-your-email-agent-idempotent-against-duplicate-webhooks-521f) — Choose a deduplication key and record it atomically so a retried webhook doesn’t trigger a second reply.
+- [Sync a mailbox into your own database with Nylas](https://dev.to/mqasimca/sync-a-mailbox-into-your-own-database-with-nylas-1mhe) — Backfill a mailbox with cursor pagination, then use webhooks to keep a local database current.
+
+[More articles on DEV](https://dev.to/mqasimca)
