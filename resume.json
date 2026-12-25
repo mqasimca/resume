@@ -7,7 +7,7 @@
       {"network": "LinkedIn", "username": "mqasimca", "url": "https://www.linkedin.com/in/mqasimca"},
       {"network": "GitHub", "username": "mqasimca", "url": "https://github.com/mqasimca"}
     ],
-    "summary": "I build tools that help developers integrate APIs and diagnose production problems. I created the original Nylas CLI in Go and traced memory growth in production services to metrics instrumentation and an OpenTelemetry SDK issue. I also build Rust tools for testing LLM inference and checking AI agents’ code citations."
+    "summary": "I build tools that help developers integrate APIs and diagnose production problems. I created the original Nylas CLI in Go and traced memory growth in production services to metrics instrumentation and an OpenTelemetry SDK issue. My Rust tools investigate Kubernetes incidents, benchmark LLM inference and verify code citations."
   },
   "preferences": {
     "locations": ["Toronto", "Remote within Canada"],
@@ -126,7 +126,32 @@
   ],
   "projects": [
     {
-      "id": "inferwhy", "name": "inferwhy", "language": "Rust", "url": "https://github.com/mqasimca/inferwhy",
+      "id": "incidentpilot",
+      "name": "IncidentPilot",
+      "language": "Rust",
+      "url": "https://github.com/mqasimca/incidentpilot",
+      "title": "Can a restart explain an earlier outage?",
+      "description": "I built a read-only Rust tool that correlates Prometheus metrics with Kubernetes events. In a local lab, I reproduced two checkout failures that both returned HTTP 503 and verified recovery after each rollback.",
+      "problem": "A checkout request failed after a deployment. The on-call engineer needed to distinguish a connection timeout from a crashing dependency. A deployment appeared in both timelines.",
+      "design": "I linked every hypothesis to event IDs and tested whether a model would respect the order of events. I replayed four captured timelines and four modified cases three times with each of two Qwen 27B quantizations. The models received the rules and observations without the answer key.",
+      "flow": [
+        "Collect observations",
+        "Order by time",
+        "Check evidence",
+        "Review findings"
+      ],
+      "result": "Both quantizations matched 15 of 24 decisions. In one modified case, each blamed a restart recorded one second after the first error spike. The validator rejected all 18 incorrect decisions during a separate replay.",
+      "limit": "The 48 decisions came from eight distinct inputs. The test measures whether the model followed a specific set of rules. A valid finding still requires human investigation.",
+      "evidence": {
+        "Blind replay study": "https://github.com/mqasimca/incidentpilot/blob/f56aaf2beebc554aacf6d17e497835f28e3295da/docs/benchmarks/README.md",
+        "Kubernetes lab": "https://github.com/mqasimca/incidentpilot/blob/f56aaf2beebc554aacf6d17e497835f28e3295da/lab/README.md",
+        "Validator replay test": "https://github.com/mqasimca/incidentpilot/blob/f56aaf2beebc554aacf6d17e497835f28e3295da/src/benchmark.rs"
+      },
+      "print_summary": "Built a Rust tool for Kubernetes incident triage. Scored 48 model decisions across eight cases. The validator rejected all 18 incorrect diagnoses on replay."
+    },
+    {
+      "id": "inferwhy", "name": "inferwhy", "print_summary": "Tested a two-slot llama.cpp server at five requests per second. The client completed 149 of 150 requests at a concurrency limit of two and 300 of 300 at four.",
+      "language": "Rust", "url": "https://github.com/mqasimca/inferwhy",
       "title": "How latency metrics hid a missed request",
       "description": "I built a Rust CLI to test streaming LLM APIs. On a local two-slot llama.cpp server at five requests per second, the client completed 149 of 150 requests at a concurrency limit of two. At four, it completed 300 of 300 across two 30-second trials.",
       "problem": "A team choosing a concurrency limit needs to know whether users get a response at the offered rate. A client that skips a request when busy can make latency look better.",
@@ -139,7 +164,8 @@
       "evidence": {"Capacity study and reproduction steps": "https://github.com/mqasimca/inferwhy/blob/v1.0.0/docs/study.md", "Version 1.0.0 release": "https://github.com/mqasimca/inferwhy/releases/tag/v1.0.0"}
     },
     {
-      "id": "nylas", "name": "Nylas CLI", "language": "Go", "url": "https://github.com/nylas/cli",
+      "id": "nylas", "name": "Nylas CLI", "print_summary": "Separated credential storage from command logic so developers could test authentication without a live account.",
+      "language": "Go", "url": "https://github.com/nylas/cli",
       "title": "When the keyring is unavailable",
       "description": "I created the original Nylas CLI in Go for email, calendars, contacts and webhooks. I separated credential storage from command logic so developers could test how commands handle missing credentials without a live account.",
       "problem": "On a headless machine, a command can fail because the OS keyring is unavailable. Signing in again won’t fix an unavailable keyring.",
@@ -150,7 +176,8 @@
       "evidence": {"Original repository": "https://github.com/mqasimca/nylas", "SecretStore interface": "https://github.com/mqasimca/nylas/blob/19be9a16742ceb1ff60387ff531901aaf8954566/internal/ports/secrets.go", "Release workflow": "https://github.com/mqasimca/nylas/blob/19be9a16742ceb1ff60387ff531901aaf8954566/.github/workflows/release.yml"}
     },
     {
-      "id": "repowitness", "name": "RepoWitness", "language": "Rust", "url": "https://github.com/mqasimca/repowitness",
+      "id": "repowitness", "name": "RepoWitness", "print_summary": "Built a CLI and MCP server for coding agents to check claims against a specific revision of a repository.",
+      "language": "Rust", "url": "https://github.com/mqasimca/repowitness",
       "title": "Can an agent trust an old citation?",
       "description": "I built a local CLI and Model Context Protocol (MCP) server that let coding agents check a claim against source code and inspect the revision behind the answer.",
       "problem": "A refactor removes a function that an agent remembers. Two new functions look plausible. Picking one automatically risks sending the next edit to the wrong place.",

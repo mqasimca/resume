@@ -6,9 +6,15 @@ Seeking Forward Deployed Engineer or AI Infrastructure Engineer roles in Toronto
 
 [Contact on LinkedIn](https://www.linkedin.com/in/mqasimca) · [GitHub](https://github.com/mqasimca) · [PDF résumé](resume.pdf) · [Structured résumé](resume.json)
 
-I build tools that help developers integrate APIs and diagnose production problems. I created the original Nylas CLI in Go and traced memory growth in production services to metrics instrumentation and an OpenTelemetry SDK issue. I also build Rust tools for testing LLM inference and checking AI agents’ code citations.
+I build tools that help developers integrate APIs and diagnose production problems. I created the original Nylas CLI in Go and traced memory growth in production services to metrics instrumentation and an OpenTelemetry SDK issue. My Rust tools investigate Kubernetes incidents, benchmark LLM inference and verify code citations.
 
 ## Selected engineering work
+
+### [IncidentPilot · Can a restart explain an earlier outage?](case-studies/incidentpilot.md)
+
+I built a read-only Rust tool that correlates Prometheus metrics with Kubernetes events. In a local lab, I reproduced two checkout failures that both returned HTTP 503 and verified recovery after each rollback.
+
+[Source code](https://github.com/mqasimca/incidentpilot) · [Blind replay study](https://github.com/mqasimca/incidentpilot/blob/f56aaf2beebc554aacf6d17e497835f28e3295da/docs/benchmarks/README.md) · [Kubernetes lab](https://github.com/mqasimca/incidentpilot/blob/f56aaf2beebc554aacf6d17e497835f28e3295da/lab/README.md) · [Validator replay test](https://github.com/mqasimca/incidentpilot/blob/f56aaf2beebc554aacf6d17e497835f28e3295da/src/benchmark.rs)
 
 ### [inferwhy · How latency metrics hid a missed request](case-studies/inferwhy.md)
 

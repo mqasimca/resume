@@ -187,7 +187,7 @@ def site():
     print_projects = ""
     for p in projects:
         proof, url = next(iter(p["evidence"].items()))
-        summary = p["design"] if p["id"] == "nylas" else p["description"]
+        summary = p.get("print_summary", p["description"])
         print_projects += f'<article><h3>{link(p["name"],p["url"])} · {link(proof,url)}</h3><p>{e(summary)}</p></article>'
     return Template((ROOT/"scripts/site.html").read_text()).substitute(
         name=e(name), title=e(title), city=e(city), company=e(work[0]["name"]), intro=e(intro),
